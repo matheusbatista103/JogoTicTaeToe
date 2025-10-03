@@ -1,0 +1,105 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: #ea00ffee;
+  min-height: 100vh;
+  overflow-x: hidden;
+  text-shadow: 0 0 10px #ff0000;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+
+.wallpaper-bg {
+  position: relative;
+  background: 
+    linear-gradient(45deg, #6d0077 0%, #460088 30%, #d80070 70%, #d60000 100%);
+  background-size: 400% 400%;
+  animation: cyberGradient 8s ease infinite;
+  overflow: hidden;
+}
+
+@keyframes cyberGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+.wallpaper-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 255, 0.03) 0px,
+    rgba(0, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  animation: scanline 0.1s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(4px); }
+}
+
+
+.neon-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.glow-1 {
+  top: 20%;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #ff0000 0%, transparent 70%);
+  opacity: 0.1;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.glow-2 {
+  bottom: 30%;
+  right: 15%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #00ffff 0%, transparent 70%);
+  opacity: 0.08;
+  animation: pulse 3s ease-in-out infinite reverse;
+}
+
+.glow-3 {
+  top: 60%;
+  left: 70%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #ffff00 0%, transparent 70%);
+  opacity: 0.05;
+  animation: pulse 5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.05; }
+  50% { transform: scale(1.2); opacity: 0.1; }
+}
